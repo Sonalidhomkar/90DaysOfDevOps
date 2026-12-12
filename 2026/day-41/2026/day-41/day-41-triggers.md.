@@ -1,0 +1,132 @@
+# Day 41 – Triggers & Matrix Builds
+
+## 90 Days of DevOps Challenge
+
+Today I learned about different GitHub Actions workflow triggers and matrix builds.
+
+The main objective was to understand how workflows can run automatically, manually, on pull requests, and across multiple environments.
+
+## Task 1: Pull Request Trigger
+
+**File:** `.github/workflows/pr-check.yml`
+
+Created a workflow that runs automatically whenever a pull request is opened, updated, or reopened against the `main` branch.
+
+**Key concepts:**
+- `pull_request`: Triggers the workflow when a pull request event occurs.
+- `branches: [main]`: Runs only for pull requests targeting the main branch.
+- `github.head_ref`: Gets the source branch name.
+
+**Expected output:**
+`PR check running for branch: feature-branch`
+
+## Task 2: Scheduled Trigger
+
+**File:** `.github/workflows/scheduled.yml`
+
+Configured a scheduled GitHub Actions workflow using cron syntax.
+
+Daily midnight UTC:
+
+`0 0 * * *`
+
+**Question: What is the cron expression for every Monday at 9 AM?**
+
+Answer:
+
+`0 9 * * 1`
+
+Cron format:
+
+`minute hour day-of-month month day-of-week`
+
+## Task 3: Manual Trigger
+
+**File:** `.github/workflows/manual.yml`
+
+Created a manually triggered workflow using `workflow_dispatch`.
+
+Added an input field to select an environment:
+- Staging
+- Production
+
+The workflow prints the selected environment.
+
+**Key concepts:**
+- `workflow_dispatch`: Allows manual workflow execution.
+- `inputs.environment`: Accesses the selected input value.
+
+## Task 4: Matrix Builds
+
+**File:** `.github/workflows/matrix.yml`
+
+Created a matrix strategy to test multiple Python versions:
+
+- Python 3.10
+- Python 3.11
+- Python 3.12
+
+Initially, 3 jobs run using one operating system.
+
+Then extended the matrix to two operating systems:
+- Ubuntu Latest
+- Windows Latest
+
+Total combinations:
+
+3 Python versions × 2 operating systems = 6 jobs.
+
+Matrix builds allow multiple configurations to run in parallel.
+
+## Task 5: Exclude & Fail-Fast
+
+Excluded the following combination:
+
+- Windows Latest
+- Python 3.10
+
+Remaining jobs:
+
+6 - 1 = 5 jobs.
+
+Configured:
+
+`fail-fast: false`
+
+**What is the difference between fail-fast true and false?**
+
+- `fail-fast: true`: Default behavior. If one matrix job fails, GitHub Actions cancels the other running or queued matrix jobs.
+- `fail-fast: false`: Other matrix jobs continue running even if one job fails.
+
+## Key Learnings
+
+1. Learned how to trigger workflows using pull requests.
+2. Understood scheduled workflows and cron expressions.
+3. Learned how to execute workflows manually.
+4. Implemented matrix builds with multiple Python versions.
+5. Tested matrix builds across Ubuntu and Windows.
+6. Understood matrix exclusions and fail-fast behavior.
+
+## Screenshots
+
+Add your actual GitHub Actions screenshots below after completing the practical tasks.
+
+### 1. Pull Request Workflow
+<!-- Add PR workflow screenshot here -->
+
+### 2. Scheduled Workflow
+<!-- Add scheduled workflow screenshot here -->
+
+### 3. Manual Workflow
+<!-- Add manual workflow screenshot here -->
+
+### 4. Matrix Build
+<!-- Add matrix build screenshot here -->
+
+## Conclusion
+
+Day 41 helped me understand how GitHub Actions supports automation through different triggers and matrix strategies.
+
+Looking forward to learning more about CI/CD and DevOps automation.
+
+#90DaysOfDevOps #DevOpsKaJosh #TrainWithShubham
